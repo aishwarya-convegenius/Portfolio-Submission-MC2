@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="schema" content="AAI-E-MC2-S04-FORM01">
+<meta name="mapped-pc" content="All PCs in this micro-credential">
+<title>Portfolio Submission - MC2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap" id="wrap">
+
+  <div class="saa-header">
+    <div class="saa-brand">
+      <img src="assets/logo-mark.webp" alt="">
+      <span>SWIFT&nbsp;AI&nbsp;ACADEMY</span>
+    </div>
+    <span class="net" id="net" role="status"></span>
+  </div>
+
+  <main class="saa-card main">
+    <div class="saa-eyebrow">Proof File · Section 2.4 · Not counted</div>
+    <h1>Portfolio Submission - MC2</h1>
+    <p class="subtitle">Add your files from this course. Make one package. Give it to your assessor.</p>
+
+    <div class="status" id="status" role="status" aria-live="polite"></div>
+
+    <div class="bar">
+      <div class="meter" aria-hidden="true"><i id="meter"></i></div>
+      <p id="prog" role="status" aria-live="polite"></p>
+      <p class="saved" id="saved" role="status" aria-live="polite"></p>
+    </div>
+
+    <section aria-labelledby="h-you">
+      <h2 id="h-you">1 · About you</h2>
+      <div class="grid2">
+        <label class="f">Learner code (not your name)
+          <input type="text" id="code" maxlength="8" autocomplete="off" spellcheck="false" placeholder="Like L07" aria-describedby="code-help">
+          <small id="code-help">Your assessor uses it to find your work.</small>
+        </label>
+        <label class="f">The arena you chose
+          <select id="arena"></select>
+          <small>The area you practised in this course.</small>
+        </label>
+      </div>
+      <p class="err" id="code-err" role="alert"></p>
+    </section>
+
+    <section aria-labelledby="h-files">
+      <h2 id="h-files">2 · Your files</h2>
+      <p class="lead">Use the files you downloaded in each activity. A text file is best. For work on paper, add a clear photo or PDF.</p>
+      <div id="arts" class="arts"></div>
+    </section>
+
+    <section aria-labelledby="h-send">
+      <h2 id="h-send">3 · Declare and package</h2>
+      <label class="tick"><input type="checkbox" id="decl"><span>These files are my own work. I have taken out names, phone and ID numbers and other private details.</span></label>
+      <ul class="todo" id="todo"></ul>
+      <button type="button" class="saa-btn-primary" id="make">Make my submission package</button>
+      <p class="err" id="make-err" role="alert"></p>
+      <div id="done" class="done" hidden tabindex="-1"></div>
+    </section>
+
+    <section aria-labelledby="h-rev">
+      <h2 id="h-rev">4 · Assessor review</h2>
+      <p class="lead">When your assessor gives you a review file, open it here.</p>
+      <label class="filebtn saa-btn-secondary">Open review file<input type="file" id="review" accept=".json,application/json" class="sr"></label>
+      <p class="err" id="rev-err" role="alert"></p>
+      <details class="more"><summary>History of this portfolio</summary><ul id="audit" class="audit"></ul></details>
+    </section>
+
+    <section aria-labelledby="h-dev">
+      <h2 id="h-dev">Shared device and saving</h2>
+      <p class="lead">Your draft is saved on this device as you go. Nothing is sent. A draft left for 30 days is removed.</p>
+      <div class="row">
+        <button type="button" class="saa-btn-secondary" id="export">Save progress to a file</button>
+        <label class="filebtn saa-btn-secondary">Open a progress file<input type="file" id="import" accept=".json,application/json" class="sr"></label>
+        <button type="button" class="saa-btn-link danger" id="clear">Clear this device</button>
+      </div>
+      <p class="err" id="dev-err" role="alert"></p>
+    </section>
+
+    <p class="foot"><a href="spec.html">How this form works and what it keeps</a></p>
+    <span class="schema">AAI-E-MC2-S04-FORM01 · All PCs in this micro-credential</span>
+  </main>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-h" hidden>
+  <div class="sheet">
+    <h2 id="modal-h"></h2>
+    <p id="modal-p"></p>
+    <div class="row" id="modal-btns"></div>
+  </div>
+</div>
+
+<script src="fields.js"></script>
+<script src="form.js"></script>
+</body>
+</html>

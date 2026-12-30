@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Specification · Portfolio Submission - MC2</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<div class="saa-header"><div class="saa-brand"><img src="assets/logo-mark.webp" alt=""><span>SWIFT&nbsp;AI&nbsp;ACADEMY</span></div></div>
+<main class="saa-card main spec">
+<div class="saa-eyebrow">AAI-E-MC2-S04-FORM01 · Section 2.4</div>
+<h1>Form specification</h1>
+<p class="subtitle">Portfolio Submission - MC2. All PCs in this micro-credential. All gates apply. Not counted (classification and duration).</p>
+<p><a class="saa-btn-secondary linkbtn" href="index.html">Learner form</a> <a class="saa-btn-secondary linkbtn" href="review.html">Assessor view</a></p>
+
+<section><h2>How it moves</h2>
+<ol><li>The learner adds files on the form. The draft stays on that device.</li><li>The form makes one package file (.json). The learner gives it to the assessor.</li><li>The assessor opens it in the assessor view and downloads a review file.</li><li>The learner opens the review file. If returned, they fix and make the next version.</li></ol>
+<p>There is no server. Nothing is uploaded or sent by these pages. The centre decides how files are handed over and where the Proof File is kept.</p></section>
+
+<section><h2>Mobile-first wireframe notes</h2>
+<ul><li>One column on a phone. Two columns for paired fields on wider screens.</li><li>Order: status, progress, about you, files, declaration and package, review, shared device.</li><li>One card per artifact: name, required or optional, reason, file button, language, source, message.</li><li>Buttons are full width on a phone. Tables in the assessor view and here scroll inside their own box.</li></ul></section>
+
+<section><h2>Field dictionary</h2>
+<div class="tw" tabindex="0" role="region" aria-label="Field dictionary"><table>
+<tr><th>Field label</th><th>Type</th><th>Required</th><th>Validation</th><th>Help text on the form</th><th>Stored</th><th>Assessor sees</th></tr>
+<tr><td>Learner code (not your name)</td><td>Short text</td><td>Yes</td><td>Up to 4 letters, optional hyphen, 1 to 3 digits</td><td>Your assessor uses it to find your work.</td><td>Draft, package, review</td><td>Yes</td></tr>
+<tr><td>The arena you chose</td><td>Choice of 3</td><td>Yes</td><td>One must be picked</td><td>The area you practised in this course.</td><td>Draft, package</td><td>Yes</td></tr>
+<tr><td>File, one per artifact</td><td>File or pasted text</td><td>See artifact table</td><td>Type, size, real file, right activity, not a duplicate</td><td>Reason and source activity on each card</td><td>Draft, package</td><td>Yes</td></tr>
+<tr><td>Language of this work</td><td>English, Gujarati, Other</td><td>Yes (default English)</td><td>Choice</td><td>Card label</td><td>Draft, package</td><td>Yes</td></tr>
+<tr><td>Source you checked against</td><td>Short text, 160</td><td>Where marked below</td><td>Not empty</td><td>Example: rate list, 1 June</td><td>Draft, package</td><td>Yes</td></tr>
+<tr><td>Private detail check</td><td>Tick box</td><td>Only when flagged</td><td>Must be ticked to package</td><td>Warning text on the card</td><td>Draft, package</td><td>Flag shown</td></tr>
+<tr><td>Declaration</td><td>Tick box</td><td>Yes</td><td>Cleared again when a file changes or a review arrives</td><td>Own work, private details removed</td><td>Draft, package (on every file)</td><td>Yes</td></tr>
+<tr><td>Status</td><td>Under review, Returned, Accepted</td><td>Assessor</td><td>Returned needs at least one item. Accepted allows none.</td><td>-</td><td>Review file, draft history</td><td>Sets it</td></tr>
+<tr><td>Reason for return and fix note</td><td>Choice and text, 200</td><td>For Returned</td><td>Per item</td><td>-</td><td>Review file</td><td>Sets it</td></tr>
+<tr><td>Assessor code</td><td>Short text, 12</td><td>Yes</td><td>Not empty</td><td>-</td><td>Review file</td><td>Sets it</td></tr>
+<tr><td>Note to the learner</td><td>Text, 600</td><td>No</td><td>Length</td><td>-</td><td>Review file</td><td>Sets it</td></tr>
+</table></div></section>
+
+<section><h2>Artifacts</h2>
+<div class="tw" tabindex="0" role="region" aria-label="Artifacts"><table id="arts"><tr><th>Artifact</th><th>From activity</th><th>Schema</th><th>Required</th><th>Source needed</th><th>First line the text file must have</th></tr></table></div>
+<p>The micro-credential is AAI-E-MC2. The Rulebook state is read from the last VERSION line in the Rulebook text file.</p></section>
+
+<section><h2>File types and sizes</h2>
+<ul><li>.txt up to 200 KB (best: it can be checked)</li><li>.pdf, .jpg, .jpeg, .png up to 2 MB each</li><li>All files together up to 8 MB</li><li>Photos and PDFs are checked for type only. The assessor must read them.</li></ul></section>
+
+<section><h2>Error states</h2>
+<div class="tw" tabindex="0" role="region" aria-label="Error states"><table>
+<tr><th>Case</th><th>What the learner sees</th></tr>
+<tr><td>Wrong type</td><td>This type is not allowed. Use a .txt, .pdf, .jpg or .png file.</td></tr>
+<tr><td>Empty</td><td>This file is empty.</td></tr>
+<tr><td>Too big</td><td>This file is (size). The limit for (type) is (limit).</td></tr>
+<tr><td>Renamed or broken photo or PDF</td><td>This is not a real (type) file. Make the photo or PDF again.</td></tr>
+<tr><td>File from another activity, or not from the course</td><td>This is not the file from (activity). Choose the file you downloaded there.</td></tr>
+<tr><td>Right file, wrong box</td><td>Offer to move it to the right box.</td></tr>
+<tr><td>Same file twice</td><td>You already added this exact file.</td></tr>
+<tr><td>Missing items</td><td>A list above the package button names each one.</td></tr>
+<tr><td>Saving fails</td><td>Not saved. Use Save progress to a file before you close.</td></tr>
+<tr><td>Offline</td><td>Offline. You can keep working.</td></tr>
+<tr><td>Review for another learner or version</td><td>Refused, with the reason.</td></tr>
+</table></div></section>
+
+<section><h2>Naming and versions</h2>
+<ul><li>Package: MC2-portfolio_(code)_v(number).json</li><li>Each file inside: (schema)_(code)_(artifact)_v(number).(type)</li><li>Submission ID: MC2-(code)-V(number)-(6 characters)</li><li>A file version goes up each time the file is replaced. A package version goes up with each new package.</li></ul></section>
+
+<section><h2>Saving, interruption, duplicates, resubmission</h2>
+<ul><li>Every change is saved on the device. A progress file can carry the draft to another device.</li><li>A file that does not finish reading is not added. The earlier file stays.</li><li>With no connection the form keeps working once it is open. The offline copy of the pages needs one earlier visit.</li><li>Making a package with nothing changed gives a warning and the same version again.</li><li>A returned item must change (file or source) before the next package is allowed.</li></ul></section>
+
+<section><h2>Confirmation and assessor status messages</h2>
+<ul><li><b>Confirmation:</b> Your package is ready, with file name, submission ID and version, then: find it in Downloads, give it to your assessor, keep a copy, open the review file in step 4, and on a shared device save, clear and delete from Downloads.</li><li><b>Not packaged:</b> Your assessor cannot see anything until you give them your package.</li><li><b>Under review:</b> Nothing to do. Wait for your assessor.</li><li><b>Returned:</b> Change the marked items. Then make a new package.</li><li><b>Accepted:</b> Your portfolio is complete. This is not a pass mark. Results come from your assessor.</li></ul></section>
+
+<section><h2>Assessor view</h2>
+<ul><li>Shows learner code, micro-credential, arena, submission ID, package version and Rulebook version.</li><li>Shows each artifact with schema, version, language, source and flags: changed after packaging, possible private detail, looks unfinished, header does not match.</li><li>Return single items with a reason, ask for an optional file, set the status, download the review file.</li><li>Keep every package and review file in the Proof File. They are the official record.</li></ul></section>
+
+<section><h2>Audit trail</h2>
+<p>The draft logs each file added, replaced or removed, each declaration and private detail check, each package and each review, with date and time. The trail and earlier submission IDs travel inside every package.</p></section>
+
+<section><h2>Privacy and data retention</h2>
+<ul><li>Asks for a code, never a name, phone number, ID number, email or payment detail.</li><li>Files with what looks like a phone number, ID number, email or password are flagged.</li><li>A device with a saved draft asks whose it is when opened again. Clear this device removes the draft.</li><li>A draft not changed for 30 days is removed the next time the form is opened.</li><li>Downloaded packages and progress files are not removed by the form. The learner or facilitator deletes them from shared devices.</li><li>How long the Proof File keeps packages is set by the centre's policy. Proposed: until the result is final and the appeal time has passed.</li></ul></section>
+
+<section><h2>Accessibility</h2>
+<ul><li>Every control has a visible text label and works with a keyboard.</li><li>Errors and status changes are announced. Meaning is never given by colour alone.</li><li>Text is readable at 200% zoom and on a 375 px wide phone.</li><li>Dialogs take focus and block the page behind them.</li><li>Still needed before release: a check with a screen reader on a real phone.</li></ul></section>
+
+<section><h2>Test cases</h2>
+<div class="tw" tabindex="0" role="region" aria-label="Test cases"><table>
+<tr><th>No.</th><th>Case</th><th>Steps</th><th>Expected</th></tr>
+<tr><td>1</td><td>Successful</td><td>Fill code and arena, add the 6 required files, sources, declare, package</td><td>Package version 1 downloads with a confirmation</td></tr>
+<tr><td>2</td><td>Incomplete</td><td>Press the package button on an empty form</td><td>Blocked; missing items listed</td></tr>
+<tr><td>3</td><td>Duplicate file</td><td>Add the same file twice or in two boxes</td><td>Refused with a message</td></tr>
+<tr><td>4</td><td>Duplicate submission</td><td>Package again with no change</td><td>Warning; same version offered</td></tr>
+<tr><td>5</td><td>Oversized</td><td>Add a 210 KB text file and a 3 MB PDF</td><td>Refused with the limit</td></tr>
+<tr><td>6</td><td>Wrong format</td><td>Add a .docx, a fake .png, another activity's file</td><td>Refused with a message</td></tr>
+<tr><td>7</td><td>Return and resubmit</td><td>Return one item, fix it, package</td><td>Version 2 holds the earlier ID and review</td></tr>
+<tr><td>8</td><td>Save and return</td><td>Close and reopen; export, clear, import</td><td>Draft comes back</td></tr>
+<tr><td>9</td><td>Interrupted connection</td><td>Open once online, go offline, reload, add a file</td><td>Form opens and saves. <b>Check on a real phone before release.</b></td></tr>
+<tr><td>10</td><td>Unsafe package</td><td>Open a package with changed data or code in its fields</td><td>Flagged; nothing runs</td></tr>
+</table></div></section>
+
+<section><h2>Known limits</h2>
+<ul><li>Package and review files are not signed. They can be edited or faked. The assessor's own copies are the record.</li><li>The changed-after-packaging flag catches damage and simple edits, not a careful forgery.</li><li>The form cannot judge the quality of the work.</li></ul></section>
+
+<section><h2>Sign-offs before release</h2>
+<div class="tw" tabindex="0" role="region" aria-label="Sign-offs"><table>
+<tr><th>Area</th><th>Name</th><th>Date</th><th>Decision</th></tr>
+<tr><td>Content and assessment</td><td></td><td></td><td></td></tr>
+<tr><td>Privacy and data retention</td><td></td><td></td><td></td></tr>
+<tr><td>Accessibility</td><td></td><td></td><td></td></tr>
+<tr><td>Technical and device testing</td><td></td><td></td><td></td></tr>
+</table></div></section>
+</main>
+</div>
+<script src="fields.js"></script>
+<script>
+(function(){var t=document.getElementById('arts');window.PF.artifacts.forEach(function(a){var r=t.insertRow();[a.n,a.from,a.schema,a.req?'Yes':'No',a.source?'Yes':'No',a.header].forEach(function(v){r.insertCell().textContent=v;});});})();
+</script>
+</body>
+</html>

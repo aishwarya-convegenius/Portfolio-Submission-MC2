@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Assessor view · Portfolio Submission - MC2</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="saa-header"><div class="saa-brand"><img src="assets/logo-mark.webp" alt=""><span>SWIFT&nbsp;AI&nbsp;ACADEMY</span></div></div>
+  <main class="saa-card main">
+    <div class="saa-eyebrow">Assessor view</div>
+    <h1>Review a portfolio</h1>
+    <p class="subtitle">Open a learner's package. It is read on this device only. Nothing is sent.</p>
+    <label class="filebtn saa-btn-primary">Open learner package<input type="file" id="pkg" accept=".json,application/json" class="sr"></label>
+    <p class="err" id="err" role="alert"></p>
+    <div id="view"></div>
+    <p class="foot"><a href="spec.html">Form specification, rules and test cases</a></p>
+    <span class="schema">AAI-E-MC2-S04-FORM01 · All PCs in this micro-credential</span>
+  </main>
+</div>
+<script src="fields.js"></script>
+<script src="review.js"></script>
+</body>
+</html>
